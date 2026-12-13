@@ -1,0 +1,46 @@
+name: Publish to Official MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'server.json'
+      - '.github/workflows/publish-mcp.yml'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run unit tests
+        run: npm test
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.8.0
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-output --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-output --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity-regexp "https://github.com/modelcontextprotocol/registry/\.github/workflows/.*" \
+            --certificate-github-repository "modelcontextprotocol/registry" \
+            "$archive"
+          tar -xzf "$archive"
+      - name: Authenticate via GitHub OIDC and publish server.json
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
