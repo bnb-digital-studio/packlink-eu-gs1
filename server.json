@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.bnb-digital-studio/packlink-eu-gs1",
+  "description": "Stateless Remote MCP Server for GS1 Digital Link validation, EU Decision 97/129/EC (CONAI / Triman / PPWR) packaging material lookup, and pure-TS vector SVG QR generation.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://packlink-eu.nandiaranya18.workers.dev/mcp"
+    }
+  ]
+}
