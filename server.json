@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bnb-digital-studio/packlink-eu-gs1",
   "title": "PackLink EU — GS1 Digital Link & EU Packaging (CONAI / Triman / PPWR)",
-  "description": "Stateless Remote MCP Server for EU Packaging Compliance (Decision 97/129/EC, Italy CONAI, France Triman/Info-Tri, EU PPWR) and ISO/IEC 18975 GS1 Digital Link validation & vector SVG QR generation.",
+  "description": "EU Packaging (CONAI, Triman, PPWR, 97/129/EC) & GS1 Digital Link + SVG QR MCP server.",
   "repository": {
     "url": "https://github.com/bnb-digital-studio/packlink-eu-gs1",
     "source": "github"
